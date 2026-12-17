@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bobber</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3c49">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bobber">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#0b3c49; --water:#13697a; --foam:#edf3f2; --paper:#fff;
+  --ink:#12262b; --muted:#51696f; --float:#d93622; --line:#d5e1df;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--foam);color:var(--ink);font:16px/1.5 var(--body);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--float);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.top{background:var(--deep);color:#fff;padding:14px 0}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font:800 24px var(--display);margin-right:auto}
+.top button,.top select{background:#ffffff18;border:1px solid #ffffff30;border-radius:999px;
+  padding:8px 12px;color:#fff;min-width:0}
+.top button{max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top select{max-width:32vw}
+.top select option{color:var(--ink)}
+.hero{background:var(--deep);color:#fff;padding:12px 0 0}
+.hero h1{font:800 clamp(34px,8vw,54px)/1.02 var(--display);margin:8px 0 8px;letter-spacing:-.02em}
+.hero p{margin:0;color:#c3dcdf;min-height:24px}
+#wave{display:block;width:100%;height:200px;touch-action:pan-y;cursor:ew-resize;margin-top:8px}
+.water{background:var(--water);color:#fff;padding:0 0 18px}
+.water .wrap{max-width:none}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:#d4e8eb}
+input[type=range]{width:100%;accent-color:var(--float);margin:8px 0 0}
+.days{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px}
+.day{flex:0 0 78px;background:var(--paper);border:2px solid transparent;border-radius:16px;
+  padding:10px 4px;text-align:center;line-height:1.2}
+.day b{display:block;font:800 28px var(--display);margin:4px 0}
+.day small{color:var(--muted);display:block;font-size:13px}
+.day[aria-pressed=true]{border-color:var(--deep);background:var(--deep);color:#fff}
+.day[aria-pressed=true] small{color:#c3dcdf}
+h2{font:600 22px var(--display);margin:24px 0 10px}
+.facts{background:var(--paper);border-radius:20px;padding:6px 18px}
+.fact{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border:0}
+.fact span:first-child{color:var(--muted)}
+.fact span:last-child{text-align:right;font-weight:700}
+.warn{background:#ffe7a8;border-radius:14px;padding:12px 14px;margin-top:14px}
+.note{color:var(--muted);font-size:14px;margin:12px 0}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700}
+.btn.alt{background:transparent;color:var(--deep);border:2px solid var(--deep)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:grid;gap:5px;font-size:14px;color:var(--muted)}
+.field input,.field select,.field textarea,.input{background:var(--paper);border:1px solid #adc0bd;
+  border-radius:12px;padding:11px;color:var(--ink);width:100%;min-width:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#map{height:42vh;min-height:280px;border-radius:20px;margin:12px 0;background:#cfe0de;position:relative;z-index:0}
+.list{display:grid;gap:10px;margin-top:12px}
+.item{background:var(--paper);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.item .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.item .grow strong{display:block}
+.item .grow small{color:var(--muted);display:block}
+.item a{color:var(--deep);font-weight:700}
+.item img{width:72px;height:72px;object-fit:cover;border-radius:12px}
+.del{background:none;border:0;color:var(--float);padding:8px;font-weight:700}
+form.card{background:var(--paper);border-radius:20px;padding:16px;display:grid;gap:12px;margin-top:12px}
+.chat{display:grid;gap:10px;margin:12px 0}
+.msg{padding:11px 14px;border-radius:18px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:var(--paper);justify-self:start;border-bottom-left-radius:5px}
+.msg.me{background:var(--deep);color:#fff;justify-self:end;border-bottom-right-radius:5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:var(--paper);border:1px solid #adc0bd;border-radius:999px;padding:8px 13px}
+.ask{display:flex;gap:8px;margin-top:12px}
+details{margin-top:18px;background:var(--paper);border-radius:16px;padding:12px 14px}
+summary{cursor:pointer;font-weight:700}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);
+  display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.tabs button{flex:1;max-width:170px;background:none;border:0;border-radius:999px;padding:11px 4px;color:var(--muted);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--foam);color:var(--deep)}
+dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100vw - 32px));color:var(--ink)}
+dialog::backdrop{background:#04181dbb}
+dialog h2{margin-top:0}
+.field input,.field select,.field textarea,.input,.top select{font-size:16px}
+.top{padding-top:calc(14px + env(safe-area-inset-top))}
+@media (max-width:380px){.brand{font-size:0}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13a10 10 0 0 1 20 0z" fill="#d93622"/><path d="M3 13a10 10 0 0 0 20 0z" fill="#fff"/></svg>
+    Bobber
+  </div>
+  <button id="locBtn" aria-label="Change location"></button>
+  <select id="species" aria-label="Fish species"></select>
+</div></header>
+
+<main>
+<section id="tab-forecast">
+  <div class="hero"><div class="wrap">
+    <h1 id="headline">Checking the water…</h1>
+    <p id="subline"></p>
+  </div>
+  <svg id="wave" viewBox="0 0 720 200" preserveAspectRatio="none" role="img" aria-label="Bite chance by hour"></svg>
+  </div>
+  <div class="water"><div class="wrap">
+    <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    <input id="hourSlider" type="range" min="0" max="23" value="12" aria-label="Choose an hour">
+  </div></div>
+  <div class="wrap">
+    <div id="installBox" style="margin-top:14px" hidden>
+      <button class="btn" id="installBtn">Install app</button>
+      <p class="note" id="installHelp" aria-live="polite"></p>
+    </div>
+    <div id="warnings"></div>
+    <div class="days" id="days"></div>
+    <h2 id="factsTitle">Conditions</h2>
+    <div class="facts" id="facts"></div>
+    <p class="note">Scores are estimates from weather, air pressure, daylight and moon position, plus the times you've caught fish before. They can't see the fish.</p>
+    <div id="forecastError"></div>
+  </div>
+</section>
+
+<section id="tab-spots" hidden><div class="wrap">
+  <h2>Fishing spots</h2>
+  <div class="row">
+    <select id="radius" class="input" style="width:auto" aria-label="Search radius">
+      <option value="5000">Within 5 km</option>
+      <option value="15000" selected>Within 15 km</option>
+      <option value="30000">Within 30 km</option>
+    </select>
+    <button class="btn" id="findSpots">Find spots nearby</button>
+  </div>
+  <div id="map"></div>
+  <div class="row">
+    <button class="btn" id="areaBtn">Search this area</button>
+    <button class="btn alt" id="swedenBtn">All of Sweden</button>
+  </div>
+  <p class="note" id="spotStatus" aria-live="polite"></p>
+  <div class="list" id="spotList"></div>
+  <details id="gmBox">
+    <summary>Turn on Google Maps (free)</summary>
+    <ol class="note">
+      <li>Open <a href="https://developers.google.com/maps/demo-key" target="_blank" rel="noopener">Google's demo key page</a> and sign in with a personal Google account.</li>
+      <li>Press "Get a Demo Key" and accept the terms. No card needed.</li>
+      <li>Copy the key, paste it here and press Save key.</li>
+    </ol>
+    <label class="field">Google Maps key<input id="gmKey" type="password" autocomplete="off"></label>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="saveGm">Save key</button>
+      <button class="btn alt" id="removeGm">Remove key</button>
+    </div>
+    <p class="note" id="gmStatus"></p>
+  </details>
+  <p class="note">Spots come from OpenStreetMap, plus Google Maps when it's turned on. Places mapped as private are hidden, but not everything is mapped. Check signs, permits and closed seasons before you cast.</p>
+</div></section>
+
+<section id="tab-log" hidden><div class="wrap">
+  <h2>Log a catch</h2>
+  <form class="card" id="catchForm">
+    <div class="grid2">
+      <label class="field">Fish<select id="cSpecies"></select></label>
+      <label class="field">When<input id="cDate" type="datetime-local" required></label>
+      <label class="field">Weight (kg)<input id="cWeight" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label class="field">Length (cm)<input id="cLength" type="number" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <label class="field">Bait or lure<input id="cBait" placeholder="Silver spinner"></label>
+    <label class="field">Place<input id="cPlace" placeholder="The jetty"></label>
+    <label class="field">Photo<input id="cPhoto" type="file" accept="image/*"></label>
+    <label class="field">Notes<textarea id="cNotes" rows="2"></textarea></label>
+    <div><button class="btn" id="saveCatch">Save catch</button></div>
+  </form>
+  <h2>Your catches</h2>
+  <p class="note" id="stats"></p>
+  <div class="list" id="catchList"></div>
+  <details>
+    <summary>Backup</summary>
+    <p class="note">Catches are stored only in this browser. Download a backup now and then so you don't lose them.</p>
+    <div class="row">
+      <button class="btn alt" id="exportBtn">Download backup</button>
+      <label class="field">Restore from backup<input id="importFile" type="file" accept=".json,application/json"></label>
+    </div>
+  </details>
+</div></section>
+
+<section id="tab-coach" hidden><div class="wrap">
+  <h2>Fish coach</h2>
+  <div class="chips" id="chips">
+    <button data-q="bait">What should I use?</button>
+    <button data-q="where">Where in the water?</button>
+    <button data-q="how">How do I fish it?</button>
+    <button data-q="when">When should I go?</button>
+  </div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="ask" id="askForm">
+    <input class="input" id="askInput" placeholder="Ask anything about fishing" aria-label="Your question">
+    <button class="btn" id="askBtn">Ask</button>
+  </form>
+  <details id="keyBox">
+    <summary>Connect Gemini (free)</summary>
+    <ol class="note">
+      <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in.</li>
+      <li>Press Create API key and copy the whole key.</li>
+      <li>Paste it here and press Connect. This is a different key from the Google Maps one.</li>
+    </ol>
+    <label class="field">Gemini key<input id="apiKey" type="password" autocomplete="off"></label>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="saveKey">Connect</button>
+      <button class="btn alt" id="removeKey">Remove key</button>
+    </div>
+    <p class="note" id="keyStatus" aria-live="polite" style="overflow-wrap:anywhere"></p>
+    <p class="note">The key is saved on this device only. Your questions, location and recent catches are sent to Google Gemini.</p>
+  </details>
+</div></section>
+</main>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="forecast" aria-selected="true">Forecast</button>
+  <button role="tab" data-tab="spots" aria-selected="false">Spots</button>
+  <button role="tab" data-tab="log" aria-selected="false">Catches</button>
+  <button role="tab" data-tab="coach" aria-selected="false">Coach</button>
+</nav>
+
+<dialog id="locDialog">
+  <h2>Where are you fishing?</h2>
+  <form id="searchForm" class="ask" style="margin:0">
+    <input class="input" id="searchInput" placeholder="City or town" aria-label="City or town">
+    <button class="btn">Search</button>
+  </form>
+  <div class="list" id="searchResults"></div>
+  <p class="note" id="locStatus"></p>
+  <div class="row">
+    <button class="btn alt" id="gpsBtn">Use my location</button>
+    <button class="btn alt" id="closeLoc">Close</button>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem("bobber." + k)) ?? d } catch { return d } },
+  set(k, v){ try { localStorage.setItem("bobber." + k, JSON.stringify(v)) } catch {} },
+};
+
+/* ---------- Species: scoring weights + coach tips ---------- */
+const SPECIES = {
+  any:    {name:"Any fish", tw:22, day:5,  night:-12, cloud:5, warm:false,
+    bait:"Start with a small silver spinner (size 2–3) or worms under a float. Both catch a lot of different fish.",
+    where:"Look for edges: reeds meeting open water, drop-offs, inflowing streams, piers and fallen trees.",
+    how:"Give a spot 20 minutes. No bites? Change depth first, then bait, then move."},
+  pike:   {name:"Pike", tw:20, day:10, night:-20, cloud:8, warm:false,
+    bait:"Spoons, jerkbaits or 12–20 cm soft shads. Use a steel or thick fluorocarbon leader or it will bite you off.",
+    where:"Reed edges, weed beds and bays. In late autumn and winter, slower and deeper water near baitfish.",
+    how:"Retrieve with pauses, because pike often hit when the lure stops. In cold water, slow right down. Bring long pliers."},
+  perch:  {name:"Perch", tw:22, day:10, night:-25, cloud:2, warm:false,
+    bait:"Small spinners, 5–8 cm jigs or worms. In winter, a balance jig or small spoon through the ice.",
+    where:"Rocky points, piers, drop-offs. They school, so if you catch one there are probably more.",
+    how:"Hop a jig along the bottom: lift, let it fall, wait two seconds. Most bites come on the fall."},
+  zander: {name:"Zander", tw:26, day:-5, night:8, cloud:8, warm:false,
+    bait:"10–12 cm soft shads on a 10–20 g jig head, or a slim crankbait after dark.",
+    where:"Murky water, hard bottoms, 3–10 m drop-offs. They come shallower at dusk.",
+    how:"Stay close to the bottom with short hops. Bites can feel like a small tick, so strike early."},
+  trout:  {name:"Trout", tw:24, day:2, night:-5, cloud:8, warm:false, cool:true,
+    bait:"Small spoons, spinners, flies or worms. Natural colors in clear water, brighter in stained water.",
+    where:"Current seams, behind rocks, stream mouths and along windy shorelines.",
+    how:"Stay low and quiet. In rivers, cast upstream and let the bait drift down naturally."},
+  salmon: {name:"Salmon", tw:22, day:6, night:-15, cloud:8, warm:false, cool:true,
+    bait:"Spoons, wobblers or salmon flies. Many waters have strict gear rules, so check first.",
+    where:"Resting pools, tails of pools and below rapids, especially after rain raises the river.",
+    how:"Cast across the current and let the lure swing round. Cover water by taking a step or two between casts."},
+  bream:  {name:"Bream", tw:20, day:0, night:5, cloud:3, warm:true,
+    bait:"Maggots, worms or sweetcorn, with groundbait to hold the school.",
+    where:"Soft bottoms in slow rivers and lakes, usually 2–6 m.",
+    how:"Fish on or just above the bottom. Bream bites are slow, so wait for the float to lift or slide away."},
+  carp:   {name:"Carp", tw:20, day:2, night:6, cloud:0, warm:true,
+    bait:"Boilies, sweetcorn or bread on a hair rig.",
+    where:"Warm shallows, lily pads, overhanging trees and the edges of weed beds.",
+    how:"Bait a spot, set up and be patient. Keep noise down and use an unhooking mat."},
+};
+
+let loc = store.get("loc", {lat:59.3293, lon:18.0686, name:"Stockholm"});
+let species = store.get("species", "any");
+if (!SPECIES[species]) species = "any";
+let wx = null, days = [], dayIdx = 0, hourIdx = 12, catches = [];
+
+/* ---------- Time helpers (in the fishing location's timezone) ---------- */
+let tz;
+const fmt = (ms, opts) => new Intl.DateTimeFormat("en-GB", {timeZone:tz, ...opts}).format(new Date(ms));
+const clock = ms => fmt(ms, {hour:"2-digit", minute:"2-digit", hourCycle:"h23"});
+const hourOf = ms => +fmt(ms, {hour:"2-digit", hourCycle:"h23"});
+const dayKey = ms => fmt(ms, {year:"numeric", month:"2-digit", day:"2-digit"});
+
+/* ---------- Scoring ---------- */
+const RAD = 180 / Math.PI;
+function scoreHour(h, i, all){
+  const s = SPECIES[species], mid = new Date(h.t + 18e5);
+  let score = 42;
+  const sun = SunCalc.getPosition(mid, loc.lat, loc.lon).altitude * RAD;
+  if (sun > -7 && sun < 8) score += s.tw;
+  else if (sun >= 8) score += s.day;
+  else score += s.night;
+
+  const moon = d => SunCalc.getMoonPosition(new Date(mid.getTime() + d), loc.lat, loc.lon).altitude;
+  const a = moon(-36e5), b = moon(0), c = moon(36e5);
+  if ((b >= a && b > c) || (b <= a && b < c)) score += 12;
+  else if (moon(-18e5) * moon(18e5) < 0) score += 7;
+
+  const prev = all[i - 3];
+  if (prev && prev.p != null && h.p != null){
+    const d = h.p - prev.p;
+    if (d < -4) score -= 6; else if (d < -0.8) score += 12;
+    else if (d <= 0.8) score += 5; else if (d > 2.5) score -= 9;
+  }
+  if (h.wind > 14) score -= 30; else if (h.wind > 9) score -= 14;
+  else if (h.wind >= 2 && h.wind <= 6) score += 9;
+  score += s.cloud * ((h.cloud ?? 50) - 50) / 50;
+  if (h.code >= 95) score -= 45;
+  else if (h.rain > 4) score -= 18; else if (h.rain > 0 && h.rain <= 1) score += 3;
+  if (s.warm){ if (h.temp < 5) score -= 25; else if (h.temp < 10) score -= 10; }
+  else if (s.cool && h.temp > 23) score -= 15;
+  if (h.temp < -12) score -= 15;
+
+  const mine = catches.filter(x => species === "any" || x.species === species);
+  if (mine.length >= 3){
+    const hr = hourOf(h.t);
+    const near = mine.filter(x => { const k = Math.abs(new Date(x.date).getHours() - hr); return Math.min(k, 24 - k) <= 1 }).length;
+    score += Math.round(12 * near / mine.length);
+  }
+  return Math.max(3, Math.min(99, Math.round(score)));
+}
+const word = n => n >= 72 ? "Great" : n >= 57 ? "Good" : n >= 40 ? "Okay" : "Slow";
+
+function buildDays(){
+  const H = wx.hourly;
+  const all = H.time.map((t, i) => ({t:t * 1000, temp:H.temperature_2m[i], rain:H.precipitation[i] ?? 0,
+    code:H.weather_code[i], p:H.pressure_msl[i], cloud:H.cloud_cover[i], wind:H.wind_speed_10m[i], dir:H.wind_direction_10m[i]}));
+  all.forEach((h, i) => { h.score = scoreHour(h, i, all); h.prevP = all[i - 3]?.p });
+  const today = dayKey(Date.now()), map = new Map();
+  for (const h of all){
+    if (h.temp == null) continue;
+    const k = dayKey(h.t);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(h);
+  }
+  const todayStart = all.find(h => dayKey(h.t) === today)?.t ?? 0;
+  days = [...map].filter(([, hs]) => hs[0].t >= todayStart).slice(0, 10).map(([k, hs]) => {
+    const isToday = k === today;
+    let pool = isToday ? hs.filter(h => h.t > Date.now() - 36e5) : hs;
+    if (!pool.length) pool = hs;
+    const best = pool.reduce((x, y) => y.score > x.score ? y : x);
+    return {key:k, hours:hs, best, score:best.score, isToday};
+  });
+}
+
+/* ---------- Forecast ---------- */
+let loadId = 0;
+async function loadWeather(){
+  const id = ++loadId;
+  $("forecastError").innerHTML = "";
+  $("headline").textContent = "Checking the water…";
+  $("subline").textContent = "";
+  const url = "https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
+    latitude:loc.lat, longitude:loc.lon, timezone:"auto", timeformat:"unixtime",
+    forecast_days:10, past_days:1, wind_speed_unit:"ms",
+    hourly:"temperature_2m,precipitation,weather_code,pressure_msl,cloud_cover,wind_speed_10m,wind_direction_10m"});
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    if (id !== loadId) return;
+    wx = data; tz = data.timezone;
+    buildDays(); dayIdx = 0; hourIdx = days[0].hours.indexOf(days[0].best);
+    renderForecast();
+  } catch (e) {
+    if (id !== loadId) return;
+    wx = null; days = [];
+    ["wave", "days", "facts", "warnings"].forEach(x => $(x).innerHTML = "");
+    $("headline").textContent = "Couldn't get the weather";
+    $("forecastError").innerHTML = '<p>Check your internet connection, then try again.</p><button class="btn" id="retry">Try again</button>';
+    $("retry").onclick = loadWeather;
+  }
+}
+
+function renderForecast(){
+  if (!days.length) return;
+  const d = days[dayIdx], s = SPECIES[species];
+  const when = d.isToday ? "today" : "on " + fmt(d.best.t, {weekday:"long"});
+  $("headline").textContent = `${word(d.score)} ${species === "any" ? "fishing" : "for " + s.name.toLowerCase()} ${when}`;
+  $("subline").textContent = `Best around ${clock(d.best.t)}, bite score ${d.score} out of 100`;
+
+  $("days").innerHTML = days.map((x, i) =>
+    `<button class="day" data-i="${i}" aria-pressed="${i === dayIdx}">
+      <small>${x.isToday ? "Today" : fmt(x.best.t, {weekday:"short"})}</small><b>${x.score}</b>
+      <small>${fmt(x.best.t, {day:"numeric", month:"short"})}</small></button>`).join("");
+
+  const hs = d.hours, w = [];
+  if (hs.some(h => h.code >= 95)) w.push("Thunderstorms are forecast. Don't fish while there's lightning.");
+  if (hs.some(h => h.wind > 12)) w.push("Strong wind is forecast. Stay off the water in a small boat.");
+  if (hs.some(h => h.temp < 0)) w.push("It will be below freezing. Never go on ice unless you know it's safe, and bring ice picks and a friend.");
+  $("warnings").innerHTML = w.map(t => `<div class="warn">${t}</div>`).join("");
+  $("hourSlider").max = hs.length - 1;
+  drawWave(); renderHour();
+}
+
+function drawWave(){
+  const hs = days[dayIdx].hours, n = hs.length, W = 720;
+  const X = i => n < 2 ? W / 2 : 16 + i * (W - 32) / (n - 1), Y = v => 180 - v * 1.5;
+  let line = `M0 ${Y(hs[0].score)} L${X(0)} ${Y(hs[0].score)}`;
+  for (let i = 1; i < n; i++){
+    const m = (X(i - 1) + X(i)) / 2;
+    line += ` C${m} ${Y(hs[i-1].score)} ${m} ${Y(hs[i].score)} ${X(i)} ${Y(hs[i].score)}`;
+  }
+  line += ` L${W} ${Y(hs[n-1].score)}`;
+  const box = $("wave").getBoundingClientRect();
+  const k = box.width ? (W / box.width) / (200 / box.height) : 1; // keeps the bobber round
+  const x = X(hourIdx), y = Y(hs[hourIdx].score);
+  $("wave").innerHTML = `<path d="${line} V200 H0Z" fill="#13697a"/>
+    <path d="${line}" fill="none" stroke="#8fc7cf" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <g transform="translate(${x} ${y}) scale(${k} 1)">
+      <line y1="-15" y2="-30" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-16 0a16 16 0 0 1 32 0z" fill="#d93622"/><path d="M-16 0a16 16 0 0 0 32 0z" fill="#fff"/>
+    </g>`;
+  $("hourSlider").value = hourIdx;
+}
+
+const COMPASS = ["north","northeast","east","southeast","south","southwest","west","northwest"];
+const compass = deg => COMPASS[Math.round((deg ?? 0) / 45) % 8];
+function moonName(p){
+  return ["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"][Math.round(p * 8) % 8];
+}
+function renderHour(){
+  const h = days[dayIdx].hours[hourIdx];
+  const sun = SunCalc.getTimes(new Date(h.t), loc.lat, loc.lon);
+  const t = x => x && !isNaN(x) ? clock(x.getTime()) : "none";
+  const d = h.prevP != null ? h.p - h.prevP : null;
+  const trend = d == null ? "" : d < -0.8 ? ", falling" : d > 0.8 ? ", rising" : ", steady";
+  $("factsTitle").textContent = `Conditions at ${clock(h.t)}`;
+  const rows = [
+    ["Bite score", `${h.score}, ${word(h.score).toLowerCase()}`],
+    ["Air temperature", `${Math.round(h.temp)} °C`],
+    ["Wind", `${Math.round(h.wind)} m/s from the ${compass(h.dir)}`],
+    ["Air pressure", `${Math.round(h.p)} hPa${trend}`],
+    ["Clouds", `${Math.round(h.cloud)}%`],
+    ["Rain or snow", `${h.rain.toFixed(1)} mm`],
+    ["Sunrise and sunset", `${t(sun.sunrise)} and ${t(sun.sunset)}`],
+    ["Moon", moonName(SunCalc.getMoonIllumination(new Date(h.t)).phase)],
+  ];
+  $("facts").innerHTML = rows.map(([a, b]) => `<div class="fact"><span>${a}</span><span>${esc(b)}</span></div>`).join("");
+}
+function setHour(i){ hourIdx = i; drawWave(); renderHour(); }
+
+$("hourSlider").oninput = e => days.length && setHour(+e.target.value);
+function waveTap(e){
+  if (!days.length) return;
+  const b = $("wave").getBoundingClientRect(), n = days[dayIdx].hours.length;
+  setHour(Math.max(0, Math.min(n - 1, Math.round((e.clientX - b.left) / b.width * (n - 1)))));
+}
+$("wave").onpointerdown = e => { waveTap(e); $("wave").setPointerCapture(e.pointerId) };
+$("wave").onpointermove = e => { if (e.buttons) waveTap(e) };
+addEventListener("resize", () => days.length && drawWave());
+$("days").onclick = e => {
+  const b = e.target.closest(".day"); if (!b) return;
+  dayIdx = +b.dataset.i; hourIdx = days[dayIdx].hours.indexOf(days[dayIdx].best);
+  renderForecast();
+};
+function rescore(){
+  if (!wx) return;
+  const key = days[dayIdx]?.key;
+  buildDays();
+  dayIdx = Math.max(0, days.findIndex(x => x.key === key));
+  hourIdx = days[dayIdx].hours.indexOf(days[dayIdx].best);
+  renderForecast();
+}
+
+/* ---------- Spots ---------- */
+const SWEDEN = {s:55.2, w:10.6, n:69.1, e:24.2};
+let map = null, mapReady = null, spotsFor = null, spotReq = 0, shown = [], gmDead = false;
+let gmKey = store.get("gmkey", "");
+
+function km(a, b, c, d){
+  const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+}
+const directions = sp => `https://www.google.com/maps/dir/?api=1&destination=${sp.lat},${sp.lon}`;
+function popupHtml(sp){
+  const h = days[0]?.best;
+  let extra = "";
+  if (h && sp.dist < 30){
+    extra = `<br>Best time today: ${clock(h.t)}.`;
+    if (h.wind >= 3) extra += ` The wind is from the ${compass(h.dir)}, so try the ${compass((h.dir + 180) % 360)} shore.`;
+  }
+  return `<div style="color:#12262b"><b>${esc(sp.name)}</b><br>${esc(sp.kind)}, ${sp.dist.toFixed(1)} km from ${esc(loc.name)}.${extra}<br><a href="${directions(sp)}" target="_blank" rel="noopener">Get directions</a></div>`;
+}
+
+/* The free map (Leaflet) and Google Maps expose the same few methods */
+function leafletMap(){
+  const m = L.map("map", {preferCanvas:true}).setView([loc.lat, loc.lon], 10);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+    {attribution:"Map tiles &copy; Esri. Spots &copy; OpenStreetMap contributors", maxZoom:18}).addTo(m);
+  const layer = L.layerGroup().addTo(m), pins = new Map();
+  return {
+    google:false,
+    view(lat, lon, z){ m.setView([lat, lon], z) },
+    fit(b){ m.fitBounds([[b.s, b.w], [b.n, b.e]]) },
+    bounds(){ const b = m.getBounds(); return {s:b.getSouth(), w:b.getWest(), n:b.getNorth(), e:b.getEast()} },
+    resize(){ m.invalidateSize() },
+    show(list){
+      m.closePopup(); layer.clearLayers(); pins.clear();
+      for (const sp of list) pins.set(sp, L.circleMarker([sp.lat, sp.lon], {radius:8, color:"#fff", weight:2, fillColor:"#d93622", fillOpacity:1})
+        .bindPopup(() => popupHtml(sp)).addTo(layer));
+    },
+    focus(sp){ m.setView([sp.lat, sp.lon], 13, {animate:false}); pins.get(sp)?.openPopup() },
+  };
+}
+function loadGoogle(){
+  return new Promise((ok, no) => {
+    const timer = setTimeout(() => no(new Error("timeout")), 15000);
+    window.__gmReady = () => { clearTimeout(timer); ok() };
+    const s = document.createElement("script");
+    s.src = "https://maps.googleapis.com/maps/api/js?" + new URLSearchParams({key:gmKey, v:"weekly", loading:"async", callback:"__gmReady", language:"en", region:"SE"});
+    s.onerror = () => { clearTimeout(timer); no(new Error("load")) };
+    document.head.appendChild(s);
+  });
+}
+async function googleMap(){
+  const {Map: GMap, InfoWindow} = await google.maps.importLibrary("maps");
+  await google.maps.importLibrary("core");
+  const m = new GMap($("map"), {center:{lat:loc.lat, lng:loc.lon}, zoom:10, streetViewControl:false, gestureHandling:"greedy"});
+  const info = new InfoWindow();
+  let spots = [];
+  const open = sp => { info.setContent(popupHtml(sp)); info.setPosition({lat:sp.lat, lng:sp.lon}); info.open(m) };
+  m.data.setStyle({icon:{path:google.maps.SymbolPath.CIRCLE, scale:8, fillColor:"#d93622", fillOpacity:1, strokeColor:"#fff", strokeWeight:2}});
+  m.data.addListener("click", e => open(spots[e.feature.getProperty("i")]));
+  return {
+    google:true,
+    view(lat, lon, z){ m.setCenter({lat, lng:lon}); m.setZoom(z) },
+    fit(b){ m.fitBounds({south:b.s, west:b.w, north:b.n, east:b.e}) },
+    bounds(){ const b = m.getBounds()?.toJSON(); return b ? {s:b.south, w:b.west, n:b.north, e:b.east} : null },
+    resize(){},
+    show(list){
+      info.close();
+      m.data.forEach(f => m.data.remove(f));
+      spots = list;
+      m.data.addGeoJson({type:"FeatureCollection", features:list.map((sp, i) => (
+        {type:"Feature", geometry:{type:"Point", coordinates:[sp.lon, sp.lat]}, properties:{i}}))});
+    },
+    focus(sp){ m.setCenter({lat:sp.lat, lng:sp.lon}); m.setZoom(13); open(sp) },
+  };
+}
+let gmError = "";
+function gmMessage(){
+  return "Google Maps didn't load. " + (gmError ? "Google says: " + gmError + ". " : "Check the key or remove it. ") + "You're on the free map for now.";
+}
+const plainConsoleError = console.error.bind(console);
+console.error = (...a) => {
+  const m = /Google Maps JavaScript API error: (\w+)/.exec(a.join(" "));
+  if (m){ gmError = m[1]; if (gmDead) $("gmStatus").textContent = gmMessage() }
+  plainConsoleError(...a);
+};
+function googleFailed(){
+  if (gmDead) return;
+  gmDead = true;
+  const fresh = document.createElement("div");
+  fresh.id = "map"; $("map").replaceWith(fresh);
+  map = leafletMap(); map.show(shown);
+  $("gmBox").open = true;
+  $("gmStatus").textContent = gmMessage();
+}
+function ensureMap(){
+  return mapReady ??= (async () => {
+    if (!gmKey){ map = leafletMap(); return }
+    window.gm_authFailure = googleFailed;
+    try { await loadGoogle(); const g = await googleMap(); if (!gmDead) map = g }
+    catch { googleFailed() }
+  })();
+}
+
+function kindOf(t){
+  if (t.leisure === "fishing") return ["Fishing spot", 35];
+  if (t.man_made === "pier") return ["Pier", 18];
+  if (t.leisure === "slipway") return ["Boat ramp", 8];
+  if (t.waterway === "river") return ["River", 20];
+  return [{lake:"Lake", pond:"Pond", reservoir:"Reservoir", river:"River"}[t.water] || "Water", 25];
+}
+async function overpass(q, ms){
+  let last;
+  for (const u of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]){
+    try {
+      const r = await fetch(u, {method:"POST", body:new URLSearchParams({data:q}), signal:AbortSignal.timeout(ms)});
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      if (j.remark && /error/i.test(j.remark) && !j.elements?.length) throw new Error(j.remark);
+      return j;
+    } catch (e) { last = e }
+  }
+  throw last;
+}
+function spotQuery(mode, b, R, big){
+  if (mode === "sweden") return `[out:json][timeout:60];area["ISO3166-1"="SE"]["admin_level"="2"]->.se;nwr["leisure"="fishing"](area.se);out center tags;`;
+  const f = mode === "near" ? `(around:${R},${loc.lat},${loc.lon})` : `(${[b.s, b.w, b.n, b.e].map(x => x.toFixed(5)).join(",")})`;
+  let q = `nwr["leisure"="fishing"]${f};`;
+  if (!big) q += `nwr["man_made"="pier"]["name"]${f};nwr["leisure"="slipway"]["name"]${f};wr["natural"="water"]["name"]${f};way["waterway"="river"]["name"]${f};`;
+  return `[out:json][timeout:30];(${q});out center tags ${big ? 4000 : 1500};`;
+}
+function osmSpots(j){
+  const out = [];
+  for (const e of j.elements){
+    const t = e.tags || {}, p = e.center || e;
+    if (p.lat == null) continue;
+    if (["private","no"].includes(t.access) || t.fishing === "no") continue;
+    if (["wastewater","basin","reflecting_pool","moat","fountain"].includes(t.water)) continue;
+    const [kind, pts] = kindOf(t);
+    out.push({name:t.name || kind, named:!!t.name, kind, pts, lat:p.lat, lon:p.lon});
+  }
+  return out;
+}
+async function googleSpots(b){
+  const {Place} = await google.maps.importLibrary("places");
+  const {places} = await Place.searchByText({textQuery:"fiskeplats", fields:["displayName","location","types"],
+    locationRestriction:{south:b.s, west:b.w, north:b.n, east:b.e}, language:"en", region:"se", maxResultCount:20});
+  return (places || [])
+    .filter(p => p.location && !(p.types || []).some(t => /store|shop|restaurant|food|lodging/.test(t)))
+    .map(p => ({name:p.displayName, named:true, kind:"From Google Maps", pts:30, lat:p.location.lat(), lon:p.location.lng()}));
+}
+function setBusy(on){ ["findSpots", "areaBtn", "swedenBtn"].forEach(x => $(x).disabled = on) }
+function listSpots(list){
+  $("spotList").innerHTML = "";
+  for (const sp of list.slice(0, 40)){
+    const el = document.createElement("div");
+    el.className = "item";
+    el.innerHTML = `<div class="grow"><strong>${esc(sp.name)}</strong><small>${esc(sp.kind)}, ${sp.dist.toFixed(1)} km away</small></div>
+      <button class="btn alt">Show</button><a href="${directions(sp)}" target="_blank" rel="noopener">Directions</a>`;
+    el.querySelector("button").onclick = () => { map.focus(sp); $("map").scrollIntoView({behavior:"smooth", block:"center"}) };
+    $("spotList").appendChild(el);
+  }
+}
+async function search(mode){
+  const id = ++spotReq, R = +$("radius").value, status = t => $("spotStatus").textContent = t;
+  if (mode === "near") spotsFor = loc.lat + "," + loc.lon;
+  setBusy(true);
+  status(mode === "sweden" ? "Loading fishing spots in all of Sweden. This can take a minute." : "Looking for spots. This can take half a minute.");
+  await ensureMap();
+  if (id !== spotReq) return;
+  map.resize();
+  let b;
+  if (mode === "area"){
+    b = map.bounds();
+    if (!b){ setBusy(false); return status("The map is still loading. Try again in a moment.") }
+  } else if (mode === "near"){
+    map.view(loc.lat, loc.lon, R > 20000 ? 9 : R > 8000 ? 10 : 12);
+    const dy = R / 111000, dx = dy / Math.cos(loc.lat * Math.PI / 180);
+    b = {s:loc.lat - dy, n:loc.lat + dy, w:loc.lon - dx, e:loc.lon + dx};
+  } else {
+    b = SWEDEN; map.fit(b);
+  }
+  shown = []; map.show(shown); listSpots(shown);
+  const span = km(b.s, b.w, b.n, b.e);
+  const big = mode === "sweden" || (mode === "area" && span > 120);
+  const jobs = [overpass(spotQuery(mode, b, R, big), mode === "sweden" ? 70000 : 35000).then(osmSpots)];
+  if (map.google && !big) jobs.push(googleSpots(b));
+  const res = await Promise.allSettled(jobs);
+  if (id !== spotReq) return;
+  setBusy(false);
+  const found = res.flatMap(r => r.status === "fulfilled" ? r.value : []);
+  const osmFailed = res[0].status === "rejected";
+  if (osmFailed && !found.length){
+    if (mode === "near") spotsFor = null;
+    return status(location.protocol === "file:"
+      ? "Spot search doesn't work when Bobber is opened as a file. Open it from your web link instead."
+      : "The free spot server is busy or unreachable. Wait a minute and try again.");
+  }
+  const mid = mode === "area" ? [(b.s + b.n) / 2, (b.w + b.e) / 2] : [loc.lat, loc.lon];
+  for (const sp of found){
+    sp.dist = km(loc.lat, loc.lon, sp.lat, sp.lon);
+    const d = km(mid[0], mid[1], sp.lat, sp.lon);
+    const mine = catches.filter(c => c.place && c.place.toLowerCase() === sp.name.toLowerCase()).length;
+    sp.rank = mode === "sweden" ? -d : sp.pts - d * 50 / span + Math.min(mine, 5) * 15;
+  }
+  found.sort((x, y) => y.rank - x.rank);
+  // A river or lake is often mapped in several pieces; keep one pin per name within 5 km
+  const byName = new Map();
+  shown = found.filter(sp => {
+    if (!sp.named) return true;
+    const key = sp.kind + "|" + sp.name, same = byName.get(key) || [];
+    if (same.some(o => km(o.lat, o.lon, sp.lat, sp.lon) < 5)) return false;
+    same.push(sp); byName.set(key, same); return true;
+  });
+  map.show(shown); listSpots(shown);
+  const n = shown.length;
+  let msg = mode === "sweden" ? `${n} fishing spots in Sweden. Zoom in on a place and press Search this area to see its lakes and rivers too.`
+    : big ? `${n} fishing spots. Zoom in closer and search again to see lakes and rivers too.`
+    : n ? `${n} places to try.` : "No public spots found here. Zoom out or move the map and search again.";
+  if (osmFailed) msg += " OpenStreetMap didn't answer, so these are only from Google Maps.";
+  if (res[1]?.status === "rejected") msg += " Google's own places didn't load this time.";
+  status(msg);
+}
+$("findSpots").onclick = () => search("near");
+$("radius").onchange = () => search("near");
+$("areaBtn").onclick = () => search("area");
+$("swedenBtn").onclick = () => search("sweden");
+$("gmStatus").textContent = gmKey ? "Google Maps is on." : "";
+$("saveGm").onclick = () => {
+  const v = $("gmKey").value.trim(); if (!v) return;
+  store.set("gmkey", v); location.hash = "spots"; location.reload();
+};
+$("removeGm").onclick = () => { store.set("gmkey", ""); location.hash = "spots"; location.reload() };
+
+/* ---------- Catch log (IndexedDB) ---------- */
+let db = null;
+function openDB(){
+  return new Promise((ok, no) => {
+    const r = indexedDB.open("bobber", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("catches", {keyPath:"id"});
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+}
+function tx(mode, fn){
+  return new Promise((ok, no) => {
+    const t = db.transaction("catches", mode), req = fn(t.objectStore("catches"));
+    t.oncomplete = () => ok(req?.result); t.onerror = () => no(t.error); t.onabort = () => no(t.error);
+  });
+}
+async function shrink(file){
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 900 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = bmp.width * k; c.height = bmp.height * k;
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", .75);
+}
+function localNow(){
+  const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 16);
+}
+function renderCatches(){
+  catches.sort((a, b) => b.date.localeCompare(a.date));
+  const n = catches.length;
+  if (!n){ $("stats").textContent = "Nothing here yet. Your first catch will show up once you save it."; }
+  else {
+    const big = catches.filter(c => c.weight > 0).sort((a, b) => b.weight - a.weight)[0];
+    const baits = {}; catches.forEach(c => { if (c.bait){ const k = c.bait.toLowerCase(); baits[k] = (baits[k] || 0) + 1 } });
+    const top = Object.entries(baits).sort((a, b) => b[1] - a[1])[0];
+    $("stats").textContent = [`${n} ${n === 1 ? "catch" : "catches"}.`,
+      big ? `Biggest: ${SPECIES[big.species]?.name || "Fish"}, ${big.weight} kg.` : "",
+      top ? `Most successful bait: ${top[0]}.` : ""].filter(Boolean).join(" ");
+  }
+  $("catchList").innerHTML = "";
+  for (const c of catches){
+    const el = document.createElement("div");
+    el.className = "item";
+    const details = [c.weight ? c.weight + " kg" : "", c.length ? c.length + " cm" : "", c.bait, c.place].filter(Boolean).join(", ");
+    el.innerHTML = `${/^data:image\//.test(c.photo || "") ? `<img alt="" src="${esc(c.photo)}">` : ""}
+      <div class="grow"><strong>${esc(SPECIES[c.species]?.name || "Fish")}</strong>
+      <small>${esc(new Date(c.date).toLocaleString("en-GB", {dateStyle:"medium", timeStyle:"short"}))}</small>
+      <small>${esc(details)}</small><small>${esc(c.notes)}</small></div>
+      <button class="del">Delete</button>`;
+    el.querySelector(".del").onclick = async () => {
+      if (!confirm("Delete this catch?")) return;
+      try { await tx("readwrite", s => s.delete(c.id)) } catch { return alert("Couldn't delete the catch. Try again.") }
+      catches = catches.filter(x => x.id !== c.id); renderCatches(); rescore();
+    };
+    $("catchList").appendChild(el);
+  }
+}
+$("catchForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!db) return alert("This browser won't let the app save data. Try Chrome or Edge, outside private mode.");
+  $("saveCatch").disabled = true;
+  let photo = null;
+  const f = $("cPhoto").files[0];
+  if (f){ try { photo = await shrink(f) } catch { alert("That photo format couldn't be read, so the catch will be saved without it.") } }
+  const c = {id:Date.now() + "-" + Math.random().toString(36).slice(2), species:$("cSpecies").value, date:$("cDate").value,
+    weight:+$("cWeight").value || null, length:+$("cLength").value || null, bait:$("cBait").value.trim(),
+    place:$("cPlace").value.trim(), notes:$("cNotes").value.trim(), photo, lat:loc.lat, lon:loc.lon};
+  try {
+    await tx("readwrite", s => s.put(c));
+    catches.push(c); renderCatches(); rescore();
+    e.target.reset(); $("cDate").value = localNow(); $("cSpecies").value = species;
+  } catch { alert("Couldn't save the catch. Your browser storage may be full.") }
+  $("saveCatch").disabled = false;
+};
+$("exportBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(catches)], {type:"application/json"}));
+  a.download = "bobber-backup.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("importFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f || !db) return;
+  try {
+    const list = JSON.parse(await f.text());
+    if (!Array.isArray(list)) throw 0;
+    const ok = list.filter(c => c && typeof c.id === "string" && typeof c.date === "string");
+    for (const c of ok) await tx("readwrite", s => s.put(c));
+    catches = await tx("readonly", s => s.getAll());
+    renderCatches(); rescore(); alert(`Restored ${ok.length} catches.`);
+  } catch { alert("That file isn't a Bobber backup.") }
+  e.target.value = "";
+};
+
+/* ---------- Coach ---------- */
+let history_ = [], apiKey = store.get("key", "");
+function say(who, text){
+  const el = document.createElement("div");
+  el.className = "msg " + who; el.textContent = text;
+  $("chat").appendChild(el);
+  el.scrollIntoView({block:"nearest"});
+  return el;
+}
+function whenAnswer(){
+  if (!days.length) return "I don't have the forecast yet. Check your internet connection and open the Forecast tab.";
+  const top = [...days].sort((a, b) => b.score - a.score).slice(0, 3);
+  return `Best times near ${loc.name} for ${species === "any" ? "fishing" : SPECIES[species].name.toLowerCase()}:\n` +
+    top.map(d => `${fmt(d.best.t, {weekday:"long", day:"numeric", month:"short"})} around ${clock(d.best.t)} (score ${d.score})`).join("\n");
+}
+$("chips").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  say("me", b.textContent);
+  say("bot", b.dataset.q === "when" ? whenAnswer() : SPECIES[species][b.dataset.q]);
+};
+function context(){
+  const fc = days.map(d => {
+    const h = d.best;
+    return `${d.key}: best ${clock(h.t)}, score ${d.score}/100, ${Math.round(h.temp)}°C, wind ${Math.round(h.wind)} m/s from ${compass(h.dir)}, clouds ${Math.round(h.cloud)}%`;
+  }).join("\n");
+  const log = catches.slice(0, 15).map(c => `${c.date}: ${c.species}, ${c.weight || "?"} kg, bait ${c.bait || "?"}, place ${c.place || "?"}`).join("\n");
+  return `You are a friendly, practical fishing coach. Answer in the user's language, briefly, in plain text without markdown. Mention permits, closed seasons or safety when relevant. Don't invent local regulations.
+Location: ${loc.name}. Now: ${new Date().toString()}. Target fish: ${SPECIES[species].name}.
+Forecast (scores are a rough heuristic):\n${fc || "unavailable"}\nUser's recent catches:\n${log || "none logged"}`;
+}
+async function askGemini(key = apiKey, contents = history_.slice(-11)){
+  let last = "";
+  for (const m of ["gemini-flash-latest", "gemini-3.6-flash", "gemini-3.1-flash-lite"]){
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+      method:"POST", headers:{"Content-Type":"application/json", "x-goog-api-key":key},
+      body:JSON.stringify({system_instruction:{parts:[{text:context()}]}, contents}),
+    }).catch(() => { throw new Error("Couldn't reach Google. Check your internet connection.") });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok){
+      const t = j.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || "").join("").trim();
+      if (t) return t;
+      last = "Gemini returned an empty answer. Try asking another way."; continue;
+    }
+    const msg = j.error?.message || "HTTP " + r.status;
+    if (r.status === 401 || r.status === 403 || /api key/i.test(msg)) throw new Error("Google refused the key. Google says: " + msg);
+    last = r.status === 429 ? "You've hit Google's free limit for now. Wait a bit and ask again." : "Gemini error. Google says: " + msg;
+  }
+  throw new Error(last);
+}
+$("askForm").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("askInput").value.trim(); if (!q) return;
+  if (!apiKey){
+    $("keyBox").open = true;
+    say("bot", "To ask your own questions, connect Gemini below. The four buttons at the top work without it.");
+    return;
+  }
+  $("askInput").value = ""; $("askBtn").disabled = true;
+  say("me", q);
+  history_.push({role:"user", parts:[{text:q}]});
+  const wait = say("bot", "Thinking…");
+  try {
+    const a = await askGemini();
+    wait.textContent = a;
+    history_.push({role:"model", parts:[{text:a}]});
+  } catch (err) {
+    wait.textContent = err.message; history_.pop();
+  }
+  $("askBtn").disabled = false;
+};
+function keyStatus(){
+  $("keyStatus").textContent = apiKey ? "Gemini is connected." : "";
+  $("keyBox").open = !apiKey;
+}
+$("saveKey").onclick = async () => {
+  const v = $("apiKey").value.trim();
+  if (!v) return $("keyStatus").textContent = "Paste your key in the box first.";
+  $("saveKey").disabled = true;
+  $("keyStatus").textContent = "Testing the key…";
+  try {
+    await askGemini(v, [{role:"user", parts:[{text:"Reply with the word ok."}]}]);
+    apiKey = v; store.set("key", v); $("apiKey").value = "";
+    $("keyStatus").textContent = "Gemini is connected. Ask it anything.";
+  } catch (err) { $("keyStatus").textContent = err.message }
+  $("saveKey").disabled = false;
+};
+$("removeKey").onclick = () => { apiKey = ""; store.set("key", ""); keyStatus() };
+
+/* ---------- Location ---------- */
+function setLoc(l){
+  loc = l; store.set("loc", l);
+  $("locBtn").textContent = l.name;
+  $("locDialog").close();
+  spotsFor = null; spotReq++; setBusy(false);
+  loadWeather();
+  if (!$("tab-spots").hidden) search("near");
+}
+$("locBtn").onclick = () => { $("locStatus").textContent = ""; $("searchResults").innerHTML = ""; $("locDialog").showModal() };
+$("closeLoc").onclick = () => $("locDialog").close();
+$("searchForm").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("searchInput").value.trim(); if (!q) return;
+  $("locStatus").textContent = "Searching…"; $("searchResults").innerHTML = "";
+  try {
+    const r = await fetch("https://geocoding-api.open-meteo.com/v1/search?" + new URLSearchParams({name:q, count:6, language:"en"}));
+    if (!r.ok) throw new Error(r.status);
+    const res = (await r.json()).results || [];
+    $("locStatus").textContent = res.length ? "" : "No place by that name. Try the nearest town.";
+    for (const p of res){
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn alt";
+      b.textContent = [p.name, p.admin1, p.country].filter(Boolean).join(", ");
+      b.onclick = () => setLoc({lat:p.latitude, lon:p.longitude, name:p.name});
+      $("searchResults").appendChild(b);
+    }
+  } catch { $("locStatus").textContent = "Search didn't work. Check your internet connection and try again." }
+};
+$("gpsBtn").onclick = () => {
+  if (!navigator.geolocation){ $("locStatus").textContent = "This browser can't share your location. Search for your town."; return }
+  $("locStatus").textContent = "Finding you…";
+  navigator.geolocation.getCurrentPosition(
+    p => setLoc({lat:+p.coords.latitude.toFixed(4), lon:+p.coords.longitude.toFixed(4), name:"My location"}),
+    () => $("locStatus").textContent = "Couldn't get your location. Allow location access, or search for your town.",
+    {timeout:10000});
+};
+
+/* ---------- Tabs + startup ---------- */
+document.querySelector(".tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of document.querySelectorAll(".tabs button")){
+    x.setAttribute("aria-selected", x === b);
+    $("tab-" + x.dataset.tab).hidden = x !== b;
+  }
+  scrollTo(0, 0);
+  if (b.dataset.tab === "spots"){
+    if (spotsFor !== loc.lat + "," + loc.lon) search("near"); else map?.resize();
+  }
+  if (b.dataset.tab === "forecast" && days.length) drawWave();
+};
+const options = Object.entries(SPECIES).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+$("species").innerHTML = $("cSpecies").innerHTML = options;
+$("species").value = $("cSpecies").value = species;
+$("species").onchange = e => {
+  species = e.target.value; store.set("species", species);
+  $("cSpecies").value = species; rescore();
+};
+$("locBtn").textContent = loc.name;
+$("cDate").value = localNow();
+keyStatus();
+say("bot", "Hi! Pick your fish at the top, then tap one of the questions.");
+(async () => {
+  try { db = await openDB(); catches = await tx("readonly", s => s.getAll()) } catch {}
+  renderCatches();
+  loadWeather();
+  if (location.hash === "#spots"){
+    history.replaceState(null, "", location.pathname + location.search);
+    document.querySelector('[data-tab=spots]').click();
+  }
+})();
+
+/* ---------- Install on phone ---------- */
+let installPrompt = null;
+const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+$("installBox").hidden = !!installed || location.protocol === "file:";
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e });
+addEventListener("appinstalled", () => $("installBox").hidden = true);
+$("installBtn").onclick = async () => {
+  if (installPrompt){ const p = installPrompt; installPrompt = null; return p.prompt() }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  $("installHelp").textContent = ios
+    ? "On iPhone: open this page in Safari, tap the Share button, then tap Add to Home Screen."
+    : "Open your browser's menu (⋮) and tap Install app or Add to Home screen.";
+};
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
