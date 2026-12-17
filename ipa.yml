@@ -1,0 +1,185 @@
+name: Build iPhone app
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/ipa.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the app code
+        run: |
+          mkdir -p ios/Sources ios/Sources/Assets.xcassets/AppIcon.appiconset
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          url="https://${owner}.github.io/${GITHUB_REPOSITORY#*/}/"
+          echo "The app will open $url"
+
+          cat > ios/Sources/Config.swift <<EOF
+          let appURL = "$url"
+          EOF
+
+          cat > ios/Sources/App.swift <<'EOF'
+          import UIKit
+          import WebKit
+
+          @main
+          class AppDelegate: UIResponder, UIApplicationDelegate {
+              var window: UIWindow?
+              func application(_ application: UIApplication,
+                               didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                  window = UIWindow(frame: UIScreen.main.bounds)
+                  window?.rootViewController = WebController()
+                  window?.makeKeyAndVisible()
+                  return true
+              }
+          }
+
+          class WebController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
+              var web: WKWebView!
+              var downloadURL: URL?
+              let home = URL(string: appURL)!
+              override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+
+              override func viewDidLoad() {
+                  super.viewDidLoad()
+                  let config = WKWebViewConfiguration()
+                  config.allowsInlineMediaPlayback = true
+                  config.userContentController.addUserScript(WKUserScript(
+                      source: "const s = document.createElement('style'); s.textContent = '#installBox{display:none !important}'; document.head.appendChild(s);",
+                      injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+                  web = WKWebView(frame: view.bounds, configuration: config)
+                  web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+                  web.scrollView.contentInsetAdjustmentBehavior = .never
+                  web.isOpaque = false
+                  let teal = UIColor(red: 0.043, green: 0.235, blue: 0.286, alpha: 1)
+                  view.backgroundColor = teal
+                  web.backgroundColor = teal
+                  web.navigationDelegate = self
+                  web.uiDelegate = self
+                  view.addSubview(web)
+                  web.load(URLRequest(url: home))
+              }
+
+              func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                           decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+                  if action.shouldPerformDownload { return decisionHandler(.download) }
+                  if action.navigationType == .linkActivated, let url = action.request.url,
+                     url.host != home.host {
+                      UIApplication.shared.open(url)
+                      return decisionHandler(.cancel)
+                  }
+                  decisionHandler(.allow)
+              }
+
+              func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                           for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+                  if let url = action.request.url, action.navigationType != .linkActivated {
+                      UIApplication.shared.open(url)
+                  }
+                  return nil
+              }
+
+              func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+                  if (error as NSError).code == NSURLErrorCancelled || (error as NSError).code == 102 { return }
+                  let a = UIAlertController(title: "Couldn't open Bobber", message: error.localizedDescription, preferredStyle: .alert)
+                  a.addAction(UIAlertAction(title: "Try again", style: .default) { _ in
+                      webView.load(URLRequest(url: self.home))
+                  })
+                  present(a, animated: true)
+              }
+
+              func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
+                           initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+                  let a = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+                  a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
+                  present(a, animated: true)
+              }
+
+              func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                           initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+                  let a = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+                  a.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) })
+                  a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
+                  present(a, animated: true)
+              }
+
+              func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+                  download.delegate = self
+              }
+
+              func download(_ download: WKDownload, decideDestinationUsing response: URLResponse,
+                            suggestedFilename: String, completionHandler: @escaping (URL?) -> Void) {
+                  let url = FileManager.default.temporaryDirectory.appendingPathComponent("bobber-backup.json")
+                  try? FileManager.default.removeItem(at: url)
+                  downloadURL = url
+                  completionHandler(url)
+              }
+
+              func downloadDidFinish(_ download: WKDownload) {
+                  guard let url = downloadURL else { return }
+                  let share = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+                  share.popoverPresentationController?.sourceView = view
+                  present(share, animated: true)
+              }
+          }
+          EOF
+
+          sips -z 1024 1024 icon-512.png --out ios/Sources/Assets.xcassets/AppIcon.appiconset/icon.png
+          cat > ios/Sources/Assets.xcassets/Contents.json <<'EOF'
+          {"info":{"author":"xcode","version":1}}
+          EOF
+          cat > ios/Sources/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
+          {"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}
+          EOF
+
+          cat > ios/project.yml <<'EOF'
+          name: Bobber
+          options:
+            bundleIdPrefix: app.bobber
+          targets:
+            Bobber:
+              type: application
+              platform: iOS
+              deploymentTarget: "15.0"
+              sources: [Sources]
+              scheme: {}
+              settings:
+                base:
+                  SWIFT_VERSION: "5.0"
+                  ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+              info:
+                path: Info.plist
+                properties:
+                  CFBundleDisplayName: Bobber
+                  UILaunchScreen: {}
+                  UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+                  NSLocationWhenInUseUsageDescription: Bobber uses your location to show the forecast and fishing spots near you.
+                  NSCameraUsageDescription: Bobber uses the camera to add photos of your catches.
+                  NSPhotoLibraryUsageDescription: Bobber lets you add photos of your catches.
+          EOF
+
+      - name: Build
+        working-directory: ios
+        run: |
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+          xcodebuild -project Bobber.xcodeproj -scheme Bobber -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Bobber.app Payload/
+          zip -qry Bobber.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bobber-iPhone-app
+          path: ios/Bobber.ipa
+          if-no-files-found: error
